@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيت توتا و چوچو 🫂💗</title>
+<meta name="theme-color" content="#ff8fc4">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#ff8fc4;--pk:#ffb6d9;--bp:#ffe4ee;--bb:#a8d8ff;--c:#e8d5d0;--t:#7a3550}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:linear-gradient(160deg,var(--bp),#e6f3ff);color:var(--t);min-height:100vh}
+#app{max-width:480px;margin:auto;padding:14px 14px 40px}
+h1,h2{margin:6px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.hb{background:#fff;border-radius:20px;padding:6px 14px;font-weight:700;box-shadow:0 3px 10px #ff8fc433}
+.card{background:#fff;border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 4px 14px #ff8fc42e;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g{border:0;border-radius:22px;padding:18px 6px;font:700 16px Cairo,sans-serif;color:var(--t);background:linear-gradient(135deg,var(--pk),var(--bb));box-shadow:0 4px 12px #ff8fc44d}
+.g span{display:block;font-size:36px}
+.b{display:inline-block;border:0;border-radius:18px;padding:10px 18px;background:var(--p);color:#fff;font:700 15px Cairo,sans-serif;text-decoration:none;margin:3px}
+.wa{background:#25d366}.wide{display:block;text-align:center;margin:12px 0;padding:14px}
+.modal{position:fixed;inset:0;background:#7a355088;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.box{background:#fff;border-radius:26px;padding:20px;max-width:360px;width:100%;text-align:center;max-height:90vh;overflow:auto}
+.box ol{text-align:right;padding-right:22px;line-height:1.9}
+.tabs,.ops{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.tab{border:0;border-radius:14px;padding:7px 12px;background:var(--c);color:var(--t);font:700 14px Cairo,sans-serif}
+.tab.on{background:var(--p);color:#fff}
+.op{min-width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--bp);font:700 13px Cairo,sans-serif;color:var(--t);box-shadow:0 2px 6px #0002;position:relative}
+.op.on{border-color:var(--t)}
+.op small{position:absolute;bottom:-14px;left:0;right:0;font-size:10px;background:#fff;border-radius:8px}
+#pre svg{width:100%;max-height:52vh}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd{aspect-ratio:1;border:0;border-radius:16px;font-size:30px;background:var(--pk)}
+.cd.f{background:#fff}.cd.ok{background:var(--bb)}
+.ar{position:relative;height:62vh;overflow:hidden;border-radius:22px;background:#ffffff88}
+.bub{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#bfe3ffcc);border:2px solid #fff;animation:up 4.5s linear forwards}
+@keyframes up{to{transform:translateY(-75vh)}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:right}
+.fl{position:absolute;top:-50px;font-size:38px;animation:dn 3.2s linear forwards}@keyframes dn{to{transform:translateY(70vh)}}.rg{fill:#fff;stroke:#ff8fc4;stroke-width:3}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top"><button class="b" id="bk" onclick="home()">🏠</button><div class="hb">💗 <span id="hc">0</span></div></div>
+<div id="v"></div>
+</div>
+<script>
+/* ===== عدّل هنا ===== */
+const PHONE='201203754159';      // رقمك بصيغة دولية
+const START='2025-02-02T10:00:00'; // بداية قصتكم (الساعة 10 الصبح)
+const SECRET='سر صغير: أنا بحبك أكتر من أي حاجة في الدنيا يا مريومتي 💗';
+/* ==================== */
+const $=s=>document.querySelector(s),rnd=a=>a[Math.random()*a.length|0];
+const NICK=['ميرو','مرمر','مريومتي','مريومه','قطتي','بطتي','ست البنات','حبيبتي','بنوتي','يوغتي بطه','توتا','فراولتي'];
+const MSG=['بعشقك يا مريم يا حبيبتي','بدمن تراب رجليكي يا بنت قلبي','ايه الشطاره دي كلها يا بنوتي والله بحبك','طب بحبك','مهو انتي بتاعتي كده كده اصلا','خدي بوسه 😘','افتحي الشات بتاعنا دلوقتي واديني بوسه وحضن يلا املكه','ريحه شعرك توححفههه','يا بت يا مزه بموت فيكي اوي','بدوب فيكي يا فراولتي','حبيبت بابا موااااه','😘💗💗'];
+let S=Object.assign({h:0,u:{},q:{},n:0,seen:{}},JSON.parse(localStorage.getItem('mm')||'{}'));
+const save=()=>{localStorage.setItem('mm',JSON.stringify(S));$('#hc').textContent=S.h};
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+function modal(h){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box">'+h+'</div>';m.onclick=e=>{if(e.target==m||e.target.dataset.x)m.remove()};document.body.appendChild(m)}
+function reward(n){S.h+=n;S.n++;save();
+modal(`<div style="font-size:50px">💗</div><h2>يا ${rnd(NICK)}</h2><p>${rnd(MSG)}</p><b>+${n} قلوب 💗</b><br><br>`+(S.n%3==0?`<p>خشي شاتنا واطلبي مني اللي انتي عايزاه 🥹</p><a class="b wa" href="${wa('أنا خلصت ألعاب وعايزة أطلب حاجة 🥹💗')}" target="_blank">افتحي الشات 💬</a><br>`:'')+`<button class="b" data-x="1">كمّلي 💗</button>`)}
+function need(c){modal(`<p>محتاجة ${c} قلوب 💗 يا ${rnd(NICK)}، العبي أكتر وهتجمعيهم!</p><button class="b" data-x="1">حاضر</button>`)}
+function how(k){modal(`<h2>${G[k].e} ${G[k].t}</h2><ol>${G[k].h.map(x=>'<li>'+x+'</li>').join('')}</ol><button class="b" data-x="1">فهمت يا قلبي 💗</button>`)}
+
+/* الألعاب */
+const G={
+dress:{e:'👗',t:'تلبيس وتقليع',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','اختاري من فوق (فستان، شعر، تسريحة، إكسسوار، جزمة).','دوسي على اللون أو الشكل اللي عاجبك وهتشوفيه على العروسة.','اللي عليه 🔒 تفتحيه بالقلوب اللي بتكسبيها.','لما تخلصي دوسي "خلصت" وخدي هديتك مني 😘']},
+mk:{e:'💄',t:'ميكب',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','اختاري ظلال العين، الروج، الخدود، والرموش.','شوفي الوش وهو بيحلو قدامك.','اللي عليه 🔒 بالقلوب.','لما تخلصي دوسي "خلصت" وخدي مفاجأة 💗']},
+mem:{e:'🃏',t:'لعبة الذاكرة',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','دوسي على كارتين علشان تقلبيهم.','لو الصورتين زي بعض يفضلوا مفتوحين.','لو مش زي بعض هيتقفلوا، فافتكري مكانهم.','افتحي كل الأزواج بأقل حركات، وكل ما قللتي كل ما كسبتي قلوب أكتر 💗']},
+bub:{e:'🫧',t:'فقاعات',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','فقاعات هتطلع من تحت لفوق.','دوسي عليها بسرعة علشان تفرقعيها.','معاكي 25 ثانية بس.','كل ما فرقعتي أكتر كل ما خدتي قلوب أكتر 💗']},
+ht:{e:'💕',t:'اصطادي القلوب',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','قلوب وفراشات هتنزل من فوق لتحت.','دوسي على القلوب 💗 والفراشات 🦋 علشان تجمعيهم.','خدي بالك من العنكبوت 🕷️ لو دوستي عليه هتخسري نقط!','معاكي 25 ثانية، وكل ما جمعتي أكتر خدتي قلوب أكتر 💗']},
+col:{e:'🎨',t:'تلوين',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','اختاري لون من تحت.','دوسي على أي جزء في الوردة علشان يتلون باللون ده.','لونيها كلها بألوانك المفضلة.','لما تخلصي دوسي "خلصت" وخدي هدية 💗']},
+ck:{e:'🍰',t:'تزيين كيك',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','اختاري لون الكيكة، والكريمة، والتوبينج، والشمعة.','شوفي الكيكة وهي بتحلو قدامك.','اللي عليه 🔒 تفتحيه بالقلوب.','لما تخلصي دوسي "خلصت" 💗']},
+wh:{e:'🎡',t:'عجلة الحظ',h:['بصي يا نور عيني، اللعبة دي عشان تلعبيها يا قلبي هتعملي كذا:','دوسي على "لفي العجلة".','العجلة هتقولك كام قلب كسبتي.','تقدري تلفيها مرة واحدة كل يوم، فارجعي لي كل يوم يا قمر 💗']}
+};
+const SK='#ffe0cc',DC=['#ff8fc4','#a8d8ff','#e8d5d0','#c9a7ff','#ff5c9e','#7fd6c2'],HC=['#5a3a2a','#222','#e8c068','#ff7eb6','#8ec9ff'],SC=['#ff8fc4','#fff','#a8d8ff','#c9a7ff'];
+function studio(id,tabs,draw){let s={},tab=0;tabs.forEach(t=>s[t.k]=0);
+$('#g').innerHTML='<div id="pre"></div><div class="tabs" id="tb"></div><div class="ops" id="op"></div><button class="b wide" id="dn">خلصت 💗</button>';
+const r=()=>{const t=tabs[tab];$('#pre').innerHTML=draw(s);
+$('#tb').innerHTML=tabs.map((x,i)=>`<button class="tab${i==tab?' on':''}" data-i="${i}">${x.n}</button>`).join('');
+$('#op').innerHTML=t.o.map((v,i)=>{const lk=t.c&&t.c[i]&&!S.u[id+t.k+i];return `<button class="op${s[t.k]==i?' on':''}" data-i="${i}" style="${t.col?'background:'+v:''}">${t.col?'':v}${lk?'<small>🔒'+t.c[i]+'</small>':''}</button>`}).join('')};
+$('#tb').onclick=e=>{const b=e.target.closest('.tab');if(b){tab=+b.dataset.i;r()}};
+$('#op').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const t=tabs[tab],i=+b.dataset.i,key=id+t.k+i;
+if(t.c&&t.c[i]&&!S.u[key]){if(S.h<t.c[i])return need(t.c[i]);S.h-=t.c[i];S.u[key]=1;save()}s[t.k]=i;r()};
+$('#dn').onclick=()=>reward(3);r()}
+function dress(){studio('d',[{n:'فستان',k:'dress',o:DC,col:1,c:[0,0,0,5,10,10]},{n:'شعر',k:'hair',o:HC,col:1,c:[0,0,0,8,8]},{n:'تسريحة',k:'style',o:['طويل','كعكة','ضفاير']},{n:'إكسسوار',k:'acc',o:['✖','👑','🎀','🌸'],c:[0,0,4,6]},{n:'جزمة',k:'shoe',o:SC,col:1,c:[0,0,0,5]}],s=>{const H=HC[s.hair],D=DC[s.dress],F=SC[s.shoe];
+return `<svg viewBox="0 0 200 330"><rect width="200" height="330" rx="24" fill="#fff0f6"/>`+
+(s.style==0?`<path d="M56 90Q48 200 70 208L130 208Q152 200 144 90Z" fill="${H}"/>`:'')+(s.style==1?`<circle cx="100" cy="42" r="20" fill="${H}"/>`:'')+(s.style==2?`<circle cx="52" cy="135" r="22" fill="${H}"/><circle cx="148" cy="135" r="22" fill="${H}"/>`:'')+
+`<path d="M74 148L52 215M126 148L148 215" stroke="${SK}" stroke-width="10" stroke-linecap="round"/><rect x="84" y="262" width="10" height="38" fill="${SK}"/><rect x="106" y="262" width="10" height="38" fill="${SK}"/><ellipse cx="89" cy="305" rx="15" ry="8" fill="${F}"/><ellipse cx="111" cy="305" rx="15" ry="8" fill="${F}"/><rect x="92" y="120" width="16" height="24" fill="${SK}"/><path d="M72 140L128 140L160 268L40 268Z" fill="${D}"/><circle cx="100" cy="90" r="38" fill="${SK}"/><path d="M60 92Q62 44 100 46Q138 44 140 92Q120 66 100 66Q80 66 60 92Z" fill="${H}"/><circle cx="86" cy="94" r="3.5" fill="#333"/><circle cx="114" cy="94" r="3.5" fill="#333"/><path d="M90 108Q100 116 110 108" stroke="#d6567f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="76" cy="106" r="6" fill="#ffb6c9" opacity=".6"/><circle cx="124" cy="106" r="6" fill="#ffb6c9" opacity=".6"/>`+
+(s.acc?`<text x="100" y="58" font-size="34" text-anchor="middle">${['','👑','🎀','🌸'][s.acc]}</text>`:'')+`</svg>`})}
+function mk(){const SH=['#fff','#ff8fc4','#a8d8ff','#c9a7ff','#ffd27a','#7fd6c2'],LP=['#f2a9a0','#ff4f8b','#c2185b','#ff8a65','#d81b60'],BL=['#fff','#ff9ec0','#ff7aa8','#ffb199'];
+studio('m',[{n:'ظلال',k:'sh',o:SH,col:1,c:[0,0,0,5,8,8]},{n:'روج',k:'lp',o:LP,col:1,c:[0,0,0,5,8]},{n:'خدود',k:'bl',o:BL,col:1,c:[0,0,4,6]},{n:'رموش',k:'ls',o:['بدون','رموش']}],s=>{const e=x=>`<ellipse cx="${x}" cy="100" rx="15" ry="9" fill="#fff"/><circle cx="${x}" cy="100" r="6" fill="#5a3a2a"/><ellipse cx="${x}" cy="90" rx="19" ry="9" fill="${SH[s.sh]}" opacity="${s.sh?.7:0}"/>`+(s.ls?`<path d="M${x-16} 98Q${x} 84 ${x+16} 98" stroke="#222" stroke-width="3" fill="none"/>`:'');
+return `<svg viewBox="0 0 200 220"><rect width="200" height="220" rx="24" fill="#fff0f6"/><path d="M28 120Q20 20 100 20Q180 20 172 120Z" fill="#5a3a2a"/><circle cx="100" cy="112" r="68" fill="${SK}"/><path d="M58 76Q70 70 82 76M118 76Q130 70 142 76" stroke="#5a3a2a" stroke-width="3" fill="none"/>${e(70)}${e(130)}<circle cx="52" cy="135" r="15" fill="${BL[s.bl]}" opacity="${s.bl?.55:0}"/><circle cx="148" cy="135" r="15" fill="${BL[s.bl]}" opacity="${s.bl?.55:0}"/><path d="M98 112Q94 126 100 126" stroke="#e0a890" stroke-width="2" fill="none"/><path d="M76 148Q100 138 124 148Q100 176 76 148Z" fill="${LP[s.lp]}"/></svg>`})}
+function mem(){const E=['🌸','🦋','💄','👑','🍓','🎀'],c=[...E,...E].sort(()=>Math.random()-.5);let o=[],m=0,lk=0,mv=0;
+$('#g').innerHTML='<p class="card">حركات: <b id="mv">0</b></p><div class="mg">'+c.map((e,i)=>`<button class="cd" data-i="${i}">❔</button>`).join('')+'</div>';
+$('#g').onclick=ev=>{const b=ev.target.closest('.cd');if(!b||lk||b.classList.contains('f'))return;b.textContent=c[b.dataset.i];b.classList.add('f');o.push(b);
+if(o.length==2){$('#mv').textContent=++mv;lk=1;const[a,z]=o;o=[];if(a.textContent==z.textContent){m++;lk=0;a.classList.add('ok');z.classList.add('ok');if(m==6)setTimeout(()=>reward(mv<=10?6:3),500)}else setTimeout(()=>{a.textContent=z.textContent='❔';a.classList.remove('f');z.classList.remove('f');lk=0},700)}}}
+function bub(){let sc=0,t=25;$('#g').innerHTML='<p class="card">⏱ <b id="tm">25</b> &nbsp; 🫧 <b id="sc">0</b></p><div class="ar" id="ar"></div>';
+const ar=$('#ar'),sp=setInterval(()=>{const b=document.createElement('div'),z=44+Math.random()*30;b.className='bub';b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*(ar.clientWidth-z)}px`;b.onpointerdown=()=>{if(b.isConnected){b.remove();$('#sc').textContent=++sc}};b.onanimationend=()=>b.remove();ar.appendChild(b)},500),
+tk=setInterval(()=>{if(!ar.isConnected){clearInterval(sp);clearInterval(tk);return}$('#tm').textContent=--t;if(t<=0){clearInterval(sp);clearInterval(tk);reward(Math.max(1,Math.min(8,sc>>2)))}},1000)}
+function ht(){let sc=0,t=25;$('#g').innerHTML='<p class="card">⏱ <b id="tm">25</b> &nbsp; 💗 <b id="sc">0</b></p><div class="ar" id="ar"></div>';
+const ar=$('#ar'),sp=setInterval(()=>{const b=document.createElement('div'),bad=Math.random()<.2;b.className='fl';b.textContent=bad?'🕷️':rnd(['💗','💗','💖','🦋','🌸']);b.style.left=Math.random()*(ar.clientWidth-44)+'px';b.onpointerdown=()=>{if(!b.isConnected)return;b.remove();sc=Math.max(0,sc+(bad?-2:1));$('#sc').textContent=sc};b.onanimationend=()=>b.remove();ar.appendChild(b)},450),
+tk=setInterval(()=>{if(!ar.isConnected){clearInterval(sp);clearInterval(tk);return}$('#tm').textContent=--t;if(t<=0){clearInterval(sp);clearInterval(tk);reward(Math.max(1,Math.min(8,sc>>2)))}},1000)}
+function col(){const P=['#ff8fc4','#ffb6d9','#a8d8ff','#c9a7ff','#ffd27a','#7fd6c2','#e8d5d0','#ff5c9e'];let cur=P[0];
+$('#g').innerHTML='<div id="pre"><svg viewBox="0 0 200 230"><rect width="200" height="230" rx="24" fill="#fff0f6"/><path d="M100 120V225" stroke="#7fd6c2" stroke-width="6"/>'+[0,1,2,3,4,5].map(i=>`<ellipse class="rg" cx="100" cy="52" rx="20" ry="34" transform="rotate(${i*60} 100 95)"/>`).join('')+'<circle class="rg" cx="100" cy="95" r="20"/><ellipse class="rg" cx="68" cy="175" rx="26" ry="12" transform="rotate(-25 68 175)"/><ellipse class="rg" cx="132" cy="190" rx="26" ry="12" transform="rotate(25 132 190)"/></svg></div><div class="ops">'+P.map((c,i)=>`<button class="op${i?'':' on'}" data-i="${i}" style="background:${c}"></button>`).join('')+'</div><button class="b wide" id="dn">خلصت 💗</button>';
+$('#g').onclick=e=>{const r=e.target.closest('.rg'),o=e.target.closest('.op');if(r)r.style.fill=cur;if(o){cur=P[o.dataset.i];document.querySelectorAll('.op').forEach(x=>x.classList.toggle('on',x==o))}};$('#dn').onclick=()=>reward(3)}
+function ck(){const CK=['#ffd6e8','#f5d0a9','#7a4a35','#bfe3ff','#fff'],CR=['#fff','#ffb6d9','#bfe3ff','#c9a7ff'];
+studio('k',[{n:'كيكة',k:'ck',o:CK,col:1,c:[0,0,0,5,5]},{n:'كريمة',k:'cr',o:CR,col:1,c:[0,0,0,4]},{n:'توبينج',k:'tp',o:['✖','🍓','🍒','🌸','⭐'],c:[0,0,3,5,5]},{n:'شمعة',k:'cd',o:['✖','🕯️','🎂','🎀'],c:[0,0,3,5]}],s=>`<svg viewBox="0 0 200 200"><rect width="200" height="200" rx="24" fill="#fff0f6"/><ellipse cx="100" cy="182" rx="90" ry="12" fill="#e8d5d0"/><rect x="30" y="120" width="140" height="60" rx="12" fill="${CK[s.ck]}" stroke="#ff8fc4" stroke-width="2"/><rect x="55" y="80" width="90" height="45" rx="12" fill="${CK[s.ck]}" stroke="#ff8fc4" stroke-width="2"/><rect x="30" y="120" width="140" height="14" rx="7" fill="${CR[s.cr]}"/><rect x="55" y="80" width="90" height="14" rx="7" fill="${CR[s.cr]}"/>`+(s.tp?[70,100,130].map(x=>`<text x="${x}" y="82" font-size="22" text-anchor="middle">${['','🍓','🍒','🌸','⭐'][s.tp]}</text>`).join(''):'')+(s.cd?`<text x="100" y="62" font-size="34" text-anchor="middle">${['','🕯️','🎂','🎀'][s.cd]}</text>`:'')+`</svg>`)}
+function wh(){const d=new Date().toDateString();
+$('#g').innerHTML=`<div class="card"><div id="wl" style="font-size:90px;transition:transform 2.5s cubic-bezier(.2,.8,.2,1)">🎡</div><button class="b wide" id="sp">${S.wd==d?'ارجعي بكرة يا قمر 💗':'لفي العجلة 🎡'}</button></div>`;
+$('#sp').onclick=()=>{if(S.wd==d)return modal('<p>لفيتي النهاردة يا '+rnd(NICK)+'، ارجعي بكرة 💗</p><button class="b" data-x="1">حاضر</button>');S.wd=d;save();const n=rnd([2,3,4,5,6,8,10]);$('#wl').style.transform='rotate('+(1440+Math.random()*360|0)+'deg)';setTimeout(()=>reward(n),2600)}}
+const RUN={dress,mk,mem,bub,ht,col,ck,wh};
+function play(k){$('#bk').style.visibility='visible';$('#v').innerHTML=`<div class="card row"><h2>${G[k].e} ${G[k].t}</h2><button class="b" onclick="how('${k}')">؟ شرح</button></div><div id="g"></div>`;RUN[k]();if(!S.seen[k]){S.seen[k]=1;save();how(k)}}
+
+/* الهدايا */
+const SHOP=[{id:'c1',n:'كوبون حضن 🤗',c:10},{id:'c2',n:'كوبون وردة 🌹',c:20},{id:'c3',n:'كوبون بوسة 😘',c:15},{id:'c4',n:'كوبون اطمن على نفسك يا نونو 🫶',c:25},{id:'c5',n:'كوبون العب في شعرك يا قلب جوزك 💆‍♀️',c:30},{id:'s1',n:'رسالة سرية 💌',c:15,s:1}];
+function shop(){$('#bk').style.visibility='visible';S.q=S.q||{};
+$('#v').innerHTML='<h2 style="text-align:center">🎁 الهدايا بالقلوب</h2><p class="card">اشتري كوبون بالقلوب، ولما تعوزيه دوسي "استخدمي" وطلبك هيوصلني على الواتس وأنفذه فوراً 😍 (كل استخدام بيخصم كوبون)</p>'+SHOP.map(x=>{const q=S.q[x.id]||0,got=x.s&&q;return `<div class="card"><div class="row"><b>${x.n}${x.s?'':' ×'+q}</b><span>`+(got?'':`<button class="b" data-b="${x.id}">${x.c} 💗</button>`)+(!x.s&&q?`<button class="b wa" data-u="${x.id}">استخدمي</button>`:'')+`</span></div>${got?'<p>'+SECRET+'</p>':''}</div>`}).join('');
+$('#v').onclick=e=>{const b=e.target.closest('[data-b],[data-u]');if(!b)return;const id=b.dataset.b||b.dataset.u,x=SHOP.find(i=>i.id==id);
+if(b.dataset.u){S.q[id]--;save();window.open(wa('عايزة أستخدم '+x.n+' 🥹💗'),'_blank');return shop()}
+if(S.h<x.c)return need(x.c);S.h-=x.c;S.q[id]=(S.q[id]||0)+1;save();shop()}}
+
+function home(){$('#bk').style.visibility='hidden';const d=Math.max(0,Math.floor((Date.now()-new Date(START))/864e5));
+$('#v').innerHTML=`<div class="card"><h1>بيت توتا و چوچو 🫂💗</h1><p>بقالنا من 2/2/2025 🥰</p><div id="cn" style="font-weight:700;font-size:18px;line-height:1.8"></div><p>${MSG[d%MSG.length]}</p></div><div class="grid">`+Object.keys(G).map(k=>`<button class="g" data-k="${k}"><span>${G[k].e}</span>${G[k].t}</button>`).join('')+`<button class="g" data-k="shop" style="grid-column:span 2"><span>🎁</span>الهدايا</button></div><a class="b wa wide" href="${wa('أنا في مملكتنا 🥹💗')}" target="_blank">خشي شاتنا واطلبي مني اللي انتي عايزاه 🥹</a><button class="b wide" id="ins">حملي التطبيق على فونك يا عمري 😍🫵🏻</button>`;
+clearInterval(window.ti);const tk=()=>{const c=$('#cn');if(!c)return clearInterval(window.ti);const s=Math.floor((Date.now()-new Date(START))/1e3);c.innerHTML=`${Math.floor(s/86400)} يوم<br>${Math.floor(s%86400/3600)} ساعة و ${Math.floor(s%3600/60)} دقيقة و ${s%60} ثانية 💗`};tk();window.ti=setInterval(tk,1000);
+if(matchMedia('(display-mode: standalone)').matches)$('#ins').hidden=true;
+$('#ins').onclick=()=>dp?dp.prompt():modal('<p>دوسي على النقط التلاتة ⋮ فوق في كروم، واختاري "تثبيت التطبيق" وهيظهر على فونك 💗</p><button class="b" data-x="1">حاضر</button>');
+$('#v').onclick=e=>{const b=e.target.closest('[data-k]');if(b)b.dataset.k=='shop'?shop():play(b.dataset.k)}}
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const i=$('#ins');if(i)i.hidden=false});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+save();home();
+</script>
+</body>
+</html>
