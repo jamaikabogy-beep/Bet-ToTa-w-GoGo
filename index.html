@@ -6,8 +6,7 @@
 <title>بيت توتا و چوچو 🫂💗</title>
 <meta name="theme-color" content="#ff8fc4">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -118,7 +117,7 @@ const RUN={dress,mk,mem,bub,ht,col,ck,wh};
 function play(k){$('#bk').style.visibility='visible';$('#v').innerHTML=`<div class="card row"><h2>${G[k].e} ${G[k].t}</h2><button class="b" onclick="how('${k}')">؟ شرح</button></div><div id="g"></div>`;RUN[k]();if(!S.seen[k]){S.seen[k]=1;save();how(k)}}
 
 /* الهدايا */
-const SHOP=[{id:'c1',n:'كوبون حضن 🤗',c:10},{id:'c2',n:'كوبون وردة 🌹',c:20},{id:'c3',n:'كوبون بوسة 😘',c:15},{id:'c4',n:'كوبون اطمن على نفسك يا نونو 🫶',c:25},{id:'c5',n:'كوبون العب في شعرك يا قلب جوزك 💆‍♀️',c:30},{id:'s1',n:'رسالة سرية 💌',c:15,s:1}];
+const SHOP=[{id:'c1',n:'كوبون حضن 🤗',c:10},{id:'c2',n:'كوبون وردة 🌹',c:20},{id:'c3',n:'كوبون بوسة 😘',c:15},{id:'c5',n:'كوبون العب في شعرك يا قلب جوزك 💆‍♀️',c:30},{id:'s1',n:'رسالة سرية 💌',c:15,s:1}];
 function shop(){$('#bk').style.visibility='visible';S.q=S.q||{};
 $('#v').innerHTML='<h2 style="text-align:center">🎁 الهدايا بالقلوب</h2><p class="card">اشتري كوبون بالقلوب، ولما تعوزيه دوسي "استخدمي" وطلبك هيوصلني على الواتس وأنفذه فوراً 😍 (كل استخدام بيخصم كوبون)</p>'+SHOP.map(x=>{const q=S.q[x.id]||0,got=x.s&&q;return `<div class="card"><div class="row"><b>${x.n}${x.s?'':' ×'+q}</b><span>`+(got?'':`<button class="b" data-b="${x.id}">${x.c} 💗</button>`)+(!x.s&&q?`<button class="b wa" data-u="${x.id}">استخدمي</button>`:'')+`</span></div>${got?'<p>'+SECRET+'</p>':''}</div>`}).join('');
 $('#v').onclick=e=>{const b=e.target.closest('[data-b],[data-u]');if(!b)return;const id=b.dataset.b||b.dataset.u,x=SHOP.find(i=>i.id==id);
